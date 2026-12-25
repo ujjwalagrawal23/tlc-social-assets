@@ -5,7 +5,7 @@ from build import page, NAVY, NAVY2, GOLD, GOLD_L, CREAM, INK, W, H, GW, GH
 import plan
 from playwright.async_api import async_playwright
 
-P = "file:///tmp/tlc/photos4/"
+P = "file:///tmp/tlc/photos4hd/"
 def ph(i): return f"{P}{i}.jpg"
 OUT = "/tmp/tlc/out4"
 WA = '<svg width="30" height="30" viewBox="0 0 24 24"><path fill="#E6C47E" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>'
@@ -107,7 +107,7 @@ def google(title, sub_pts, img, pos="center", kicker=""):
 # ---------- January assignments ----------
 JAN = {
  1: dict(tip=("40475239","center 55%"), car=("35009501","center 60%"), hero=("8893908","center 70%"),
-         g1=("1682699","center", "NEW YEAR", ("Start fresh,", "wardrobe ready."), ["Suits & blazers", "Sarees & ethnic wear", "Coats & woollens"]),
+         g1=("12945027","center", "NEW YEAR", ("Start fresh,", "wardrobe ready."), ["Suits & blazers", "Sarees & ethnic wear", "Coats & woollens"]),
          g2=("16008693","center", "WINTER CARE", ("Coats & jackets,", "cleaned gently."), ["Coats & overcoats", "Blazers & jackets", "Shawls & stoles"])),
  2: dict(tip=("40341347","center 75%"), car=("3942545","center 40%"), hero=("36588081","center"),
          g1=("41335345","center", "MAKAR SANKRANTI", ("Festival-ready", "for the rooftop."), ["Kurtas steam pressed", "Shawls & jackets cleaned", "Dust & stains removed"]),
@@ -115,7 +115,7 @@ JAN = {
  3: dict(tip=("33101418","center"), car=("6387638","center"), hero=("40954387","center 40%"),
          g1=("37396070","center 35%", "WEDDING SEASON", ("Bridal wear,", "handled with care."), ["Lehengas & sarees", "Sherwanis", "Zari & embroidery safe"]),
          g2=("39820649","center", "WEDDING GUESTS", ("Every function,", "outfit ready."), ["Sarees & suits", "Blazers & gowns", "Delivery date committed"])),
- 4: dict(tip=("31492553","center"), car=("30005364","center 30%"), hero=("12699777","30% center"),
+ 4: dict(tip=("40479985","center 40%"), car=("31492553","center"), hero=("12699777","30% center"),
          g1=("40479985","center", "FORMAL WEAR", ("Suits that look", "sharp."), ["Suits & blazers", "Steam pressed", "Returned on hangers"]),
          g2=("8306364","center", "OFFICE SHIRTS", ("Crisp shirts,", "every week."), ["Washed & pressed", "Starch as you like", "Preferences saved"])),
 }
@@ -140,10 +140,13 @@ async def render(pages):
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--allow-file-access-from-files"])
         for name, (html, w, h) in pages.items():
-            pg = await b.new_page(viewport={"width": w, "height": h})
+            pg = await b.new_page(viewport={"width": w, "height": h}, device_scale_factor=2)
             path = f"{OUT}/{name}.html"; open(path, "w").write(html)
-            await pg.goto("file://" + path); await pg.evaluate("document.fonts.ready"); await pg.wait_for_timeout(350)
-            await pg.screenshot(path=f"{OUT}/{name}.jpg", type="jpeg", quality=92); await pg.close()
+            await pg.goto("file://" + path); await pg.evaluate("document.fonts.ready"); await pg.wait_for_timeout(500)
+            await pg.screenshot(path=f"{OUT}/{name}@2x.png", type="png"); await pg.close()
+            from PIL import Image
+            im = Image.open(f"{OUT}/{name}@2x.png").convert("RGB").resize((w, h), Image.LANCZOS)
+            im.save(f"{OUT}/{name}.jpg", quality=95, subsampling=0); os.remove(f"{OUT}/{name}@2x.png")
         await b.close()
 
 if __name__ == "__main__":
