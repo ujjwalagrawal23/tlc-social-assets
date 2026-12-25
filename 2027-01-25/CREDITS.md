@@ -6,5 +6,5 @@ All Pexels (free licence). Stock photos illustrate tips and seasons only, never 
 | tip | https://www.pexels.com/photo/40479985/ |
 | car | https://www.pexels.com/photo/31492553/ |
 | hero | https://www.pexels.com/photo/12699777/ |
-| g1 | https://www.pexels.com/photo/40479985/ |
+| g1 | https://www.pexels.com/photo/13160289/ |
 | g2 | https://www.pexels.com/photo/8306364/ |

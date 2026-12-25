@@ -116,7 +116,7 @@ JAN = {
          g1=("37396070","center 35%", "WEDDING SEASON", ("Bridal wear,", "handled with care."), ["Lehengas & sarees", "Sherwanis", "Zari & embroidery safe"]),
          g2=("39820649","center", "WEDDING GUESTS", ("Every function,", "outfit ready."), ["Sarees & suits", "Blazers & gowns", "Delivery date committed"])),
  4: dict(tip=("40479985","center 40%"), car=("31492553","center"), hero=("12699777","30% center"),
-         g1=("40479985","center", "FORMAL WEAR", ("Suits that look", "sharp."), ["Suits & blazers", "Steam pressed", "Returned on hangers"]),
+         g1=("13160289","center 55%", "FORMAL WEAR", ("Suits that look", "sharp."), ["Suits & blazers", "Steam pressed", "Returned on hangers"]),
          g2=("8306364","center", "OFFICE SHIRTS", ("Crisp shirts,", "every week."), ["Washed & pressed", "Starch as you like", "Preferences saved"])),
 }
 
